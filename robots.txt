@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nahilnars-ai.github.io/StratEdge.github.io/sitemap.xml
