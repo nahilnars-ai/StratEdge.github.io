@@ -233,12 +233,44 @@
 
   /* closing call: dark glass panel */
   .cta{padding:40px 0 130px}
-  .cta-box{position:relative;overflow:hidden;isolation:isolate;border-radius:40px;background:var(--ink);color:#fff;padding:clamp(56px,8vw,110px) clamp(28px,6vw,90px);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+  .cta-box{position:relative;overflow:hidden;isolation:isolate;border-radius:40px;background:var(--ink);color:#fff;padding:clamp(56px,8vw,110px) clamp(28px,6vw,90px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,64px);align-items:end}
   .cta-box .aura{z-index:-1;opacity:.6}
   .cta-box h2{max-width:14ch}
   .cta-box p{color:#B9C0CE;margin-top:18px;max-width:42ch}
-  .cta-box .side{display:grid;gap:14px;justify-items:start}
-  .cta-box .side small{color:#B9C0CE;font-size:14px}
+  .cta-box{align-items:start}
+  .promises{margin-top:28px;display:grid;gap:10px}
+  .promises li{padding-left:26px;position:relative;color:#DCE1EA;font-size:15.5px}
+  .promises li::before{content:'';position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2px solid #FF914D;border-bottom:2px solid #FF914D;transform:rotate(-45deg)}
+  .cta-box .alt-contact{font-size:14.5px;margin-top:28px}
+  .alt-contact a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+
+  .contact-form{display:grid;gap:14px;padding:28px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .contact-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:grid;gap:6px}
+  .field span,.chips legend{font-size:13.5px;font-weight:500;color:#DCE1EA}
+  .field em,.chips em{font-style:normal;color:#8C94A6;font-weight:400;margin-left:4px}
+  .field input,.field textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;transition:border-color .25s,background .25s,box-shadow .25s}
+  .field textarea{resize:vertical;min-height:84px}
+  .field input::placeholder{color:#6F7789}
+  .field input:focus,.field textarea:focus{outline:none;border-color:#FF914D;background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(255,145,77,.18)}
+  .field.bad input{border-color:#FF6B5B}
+  .chips{border:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips legend{margin-bottom:8px}
+  .chips label{cursor:pointer}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;font-size:14px;padding:8px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.18);color:#DCE1EA;transition:background .25s,border-color .25s,color .25s,transform .25s var(--ease)}
+  .chips label:hover span{border-color:rgba(255,255,255,.4)}
+  .chips input:checked + span{background:var(--grad);border-color:transparent;color:#fff;transform:scale(1.03)}
+  .chips input:focus-visible + span{outline:2px solid #FF914D;outline-offset:2px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#B9C0CE;cursor:pointer}
+  .consent input{margin-top:3px;width:17px;height:17px;accent-color:#FF5A36;flex-shrink:0}
+  .consent.bad span{color:#FF8A7D}
+  .contact-form .btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+  .contact-form .btn[disabled]{opacity:.6;cursor:wait}
+  .form-status{font-size:14.5px;min-height:1.4em;color:#DCE1EA}
+  .form-status.ok{color:#7DE3D6}
+  .form-status.err{color:#FF8A7D}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
   /* footer */
   footer{padding:0 0 48px}
@@ -298,6 +330,8 @@
     .row .amt small{display:inline;margin-left:6px}
     .cta{padding-bottom:90px}
     .cta-box{border-radius:28px}
+    .contact-form{padding:20px}
+    .contact-form .two{grid-template-columns:1fr}
     footer{padding-bottom:110px}
     .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;transition:transform .5s var(--ease)}
     .sticky-cta .btn{width:100%}
@@ -320,7 +354,7 @@
       <a href="#equipe">Équipe</a>
       <a href="#realisations">Réalisations</a>
       <a href="#faq">FAQ</a>
-      <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener" class="btn btn-main">Échange gratuit</a>
+      <a href="#contact" class="btn btn-main">Échange gratuit</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </nav>
@@ -335,7 +369,7 @@
     <h1><span class="l"><span>Des idées complexes.</span></span><span class="l"><span>Un message limpide.</span></span></h1>
     <p class="lead fade d1">Agence de communication pour la deep tech et les sciences : <strong>nous faisons de votre expertise une marque claire, crédible et qui se démarque.</strong> Un duo d'humains, un seul interlocuteur du début à la fin.</p>
     <div class="btn-row fade d2">
-      <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener" class="btn btn-main">Réserver 20 minutes gratuites</a>
+      <a href="#contact" class="btn btn-main">Réserver 20 minutes gratuites</a>
       <a href="#offres" class="btn btn-glass">Voir les offres et tarifs</a>
     </div>
     <p class="proofline fade d3">Formés à l'Inria : <strong>plus de 30 campagnes scientifiques</strong> déployées et <strong>plus de 10 startups deep tech</strong> accompagnées. Premier échange gratuit, sans engagement, réponse sous 24 h.</p>
@@ -416,7 +450,7 @@
           <li>Comparaison avec vos concurrents</li>
           <li>Rapport détaillé et pistes d'action concrètes</li>
         </ul>
-        <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener" class="btn">Demander un diagnostic</a>
+        <a href="#contact" data-service="Diagnostic de marque" class="btn">Demander un diagnostic</a>
       </article>
 
       <article class="offer star">
@@ -430,7 +464,7 @@
           <li>Modèles de contenu personnalisés</li>
           <li>Plan d'action pour le lancement</li>
         </ul>
-        <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener" class="btn btn-main">Parler du Pack Lancement</a>
+        <a href="#contact" data-service="Pack Lancement de Marque" class="btn btn-main">Parler du Pack Lancement</a>
       </article>
 
       <article class="offer">
@@ -443,7 +477,7 @@
           <li>1 à 2 articles de blog par mois</li>
           <li>Rapport de performance trimestriel</li>
         </ul>
-        <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener" class="btn">Parler du partenariat</a>
+        <a href="#contact" data-service="Partenariat Stratégique" class="btn">Parler du partenariat</a>
       </article>
     </div>
 
@@ -543,14 +577,49 @@
     <div class="cta-box reveal">
       <div class="aura" style="width:420px;height:420px;background:#FF5A36;top:-180px;right:-120px"></div>
       <div class="aura" style="width:360px;height:360px;background:#178F84;bottom:-200px;left:-100px;animation-delay:-6s"></div>
-      <div>
+      <div class="intro">
         <h2>Parlons de votre projet.</h2>
         <p>En 20 minutes, nous identifions vos besoins et vous montrons comment rendre votre innovation visible.</p>
+        <ul class="promises">
+          <li>Gratuit et sans engagement</li>
+          <li>Réponse sous 24 h</li>
+          <li>Un seul interlocuteur du début à la fin</li>
+        </ul>
+        <p class="alt-contact">Vous préférez écrire ? <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a></p>
       </div>
-      <div class="side">
-        <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener" class="btn btn-main">Réserver mon échange gratuit</a>
-        <small>Gratuit, sans engagement, réponse sous 24 h.</small>
-      </div>
+
+      <form class="contact-form" id="contactForm" action="https://formsubmit.co/nahilnars@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nouvelle demande de contact (site StratEdge Inno)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="two">
+          <label class="field"><span>Prénom</span><input name="Prénom" autocomplete="given-name" required></label>
+          <label class="field"><span>Nom</span><input name="Nom" autocomplete="family-name" required></label>
+        </div>
+        <label class="field"><span>E-mail professionnel</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="field"><span>Entreprise</span><input name="Entreprise" autocomplete="organization" required></label>
+        <label class="field"><span>Site ou réseaux sociais <em>facultatif</em></span><input name="Liens" inputmode="url" placeholder="https://"></label>
+
+        <fieldset class="chips">
+          <legend>Ce qui vous intéresse <em>facultatif</em></legend>
+          <label><input type="checkbox" name="Services" value="Diagnostic de marque"><span>Diagnostic de marque</span></label>
+          <label><input type="checkbox" name="Services" value="Pack Lancement de Marque"><span>Pack Lancement</span></label>
+          <label><input type="checkbox" name="Services" value="Partenariat Stratégique"><span>Partenariat</span></label>
+          <label><input type="checkbox" name="Services" value="Stratégie et identité"><span>Stratégie et identité</span></label>
+          <label><input type="checkbox" name="Services" value="Community management"><span>Réseaux sociaux</span></label>
+          <label><input type="checkbox" name="Services" value="Articles et copywriting"><span>Articles et textes</span></label>
+          <label><input type="checkbox" name="Services" value="Affiche, flyer, photo"><span>Affiche, flyer, photo</span></label>
+        </fieldset>
+
+        <label class="field"><span>Votre projet en quelques mots <em>facultatif</em></span><textarea name="Message" rows="3"></textarea></label>
+
+        <label class="consent"><input type="checkbox" name="Consentement" value="Oui" required><span>J'accepte que ces informations servent uniquement à me recontacter au sujet de ma demande.</span></label>
+
+        <button type="submit" class="btn btn-main">Envoyer ma demande</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -576,7 +645,7 @@
           <h4>Contact</h4>
           <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>
           <a href="tel:+33698487481">+33 6 98 48 74 81</a>
-          <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener">Réserver un échange</a>
+          <a href="#contact">Réserver un échange</a>
         </div>
         <div>
           <h4>Nous suivre</h4>
@@ -589,6 +658,7 @@
     <div class="legal">
       <span>© 2026 StratEdge Inno. Tous droits réservés.</span>
       <span>Site édité conjointement par les membres du collectif indépendant agissant sous la marque commerciale « StratEdge » : Nahil Bekhaled (micro-entrepreneur) et Daniel Doan (indépendant). Contact : contact@stratedgeinno.net.</span>
+      <span>Formulaire de contact : les informations envoyées transitent par le service FormSubmit jusqu'à notre messagerie et servent uniquement à répondre à votre demande. Pour les faire supprimer : contact@stratedgeinno.net.</span>
       <span>Prix nets : TVA non applicable, art. 293 B du CGI.</span>
       <span>Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (pages.github.com).</span>
     </div>
@@ -596,7 +666,7 @@
 </footer>
 
 <div class="sticky-cta hide" id="stickyCta">
-  <a href="https://jdkqydqn.formester.com/f/oUQ4Vrp3m" target="_blank" rel="noopener" class="btn btn-main">Réserver 20 minutes gratuites</a>
+  <a href="#contact" class="btn btn-main">Réserver 20 minutes gratuites</a>
 </div>
 
 <script type="application/ld+json">
@@ -643,6 +713,50 @@
     if (e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
   }), {threshold:.18});
   document.querySelectorAll('.reveal,.stagger,#steps').forEach(el => io.observe(el));
+
+  // offer buttons pre-tick the matching service in the form
+  document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
+    const box = document.querySelector(`.chips input[value="${a.dataset.service}"]`);
+    if (box) box.checked = true;
+  }));
+
+  // contact form: sent by FormSubmit to the owner's mailbox, without leaving the page
+  const form = $('contactForm'), status = $('formStatus');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let firstBad = null;
+    form.querySelectorAll('[required]').forEach(el => {
+      const bad = !el.checkValidity();
+      el.closest('.field, .consent').classList.toggle('bad', bad);
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (firstBad){
+      status.className = 'form-status err';
+      status.textContent = firstBad.type === 'checkbox' ? 'Cochez la case d\'accord pour envoyer votre demande.'
+        : firstBad.type === 'email' && firstBad.value ? 'Cette adresse e-mail semble incomplète.' : 'Remplissez les champs prénom, nom, e-mail et entreprise.';
+      firstBad.focus();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form));
+    data.Services = [...form.querySelectorAll('.chips input:checked')].map(c => c.value).join(', ') || 'Non précisé';
+    data._replyto = data.email;
+    const btn = form.querySelector('button');
+    btn.disabled = true; status.className = 'form-status'; status.textContent = 'Envoi en cours…';
+    try {
+      const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = 'Merci, votre demande est bien partie. Nous vous répondons sous 24 h.';
+    } catch (err) {
+      status.className = 'form-status err';
+      status.innerHTML = 'L\'envoi n\'a pas abouti. Réessayez, ou écrivez-nous à <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>.';
+    } finally { btn.disabled = false; }
+  });
+  form.addEventListener('input', e => e.target.closest('.bad')?.classList.remove('bad'));
 
   // signature: tangled lines on the left settle into clean lines on the right
   const svg = $('signal'), NS = 'http://www.w3.org/2000/svg', LINES = 5, PTS = 90;
