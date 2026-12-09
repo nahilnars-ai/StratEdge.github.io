@@ -219,6 +219,17 @@
   .work:nth-child(3) .bg{background:radial-gradient(circle at 50% 30%,#121621,transparent 60%),radial-gradient(circle at 80% 90%,#FF914D,transparent 55%),#3A3F4C}
   .work .cap{width:100%;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateY(8px);transition:transform .5s var(--ease)}
   .work:hover .cap{transform:none}
+  .compare{--pos:50%;background:#0B0E14;cursor:ew-resize}
+  .compare .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:0;user-select:none;pointer-events:none}
+  .compare .after{clip-path:inset(0 0 0 var(--pos))}
+  .compare .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;z-index:1;box-shadow:0 0 12px rgba(0,0,0,.35)}
+  .compare .handle::after{content:'\2039\00a0\203A';display:grid;place-items:center;font-size:18px;font-weight:600;color:#121621;position:absolute;top:34%;left:50%;width:40px;height:40px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.25);}
+  .compare .tag{position:absolute;top:clamp(58px,17%,72px);z-index:1;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:100px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .compare .tag.before{left:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .compare .tag.after{right:14px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 4px 14px rgba(18,22,33,.18)}
+  .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;touch-action:pan-y}
+  .compare:has(input:focus-visible) .handle::after{outline:2px solid var(--brand);outline-offset:3px}
+  .compare .cap{position:relative;z-index:3}
   .work .cap span{font-size:13.5px;color:var(--slate)}
   .work h3{font-size:22px;margin:4px 0}
   .work p{font-size:14.5px;color:var(--slate)}
@@ -307,6 +318,8 @@
     .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-28px;padding:0 28px 8px;scrollbar-width:none}
     .track::-webkit-scrollbar{display:none}
     .work{flex:0 0 78%;scroll-snap-align:center;aspect-ratio:4/4.6}
+    .work.compare{aspect-ratio:3/4.3}
+    .compare .cap p{display:none}
   }
   @media (max-width:760px){
     body{font-size:16px}
@@ -553,7 +566,14 @@
     <p class="sub reveal">Identité, web et supports imprimés : chaque projet clarifie un propos.</p>
     <div class="track stagger">
       <article class="work"><div class="bg"></div><div class="cap"><span>Identité de marque</span><h3>Wares, Look Book</h3><p>Système visuel et charte graphique complète.</p></div></article>
-      <article class="work"><div class="bg"></div><div class="cap"><span>Web et numérique</span><h3>Refonte de site vitrine</h3><p>Direction artistique et intégration WordPress.</p></div></article>
+      <article class="work compare" id="compare">
+        <img class="shot" src="assets/site-avant.jpg" alt="Ancien site de StratEdge Inno : fond noir, textes serrés" width="390" height="488" loading="lazy">
+        <img class="shot after" src="assets/site-apres.jpg" alt="Nouveau site de StratEdge Inno : fond clair, titre aéré" width="390" height="488" loading="lazy">
+        <span class="handle" aria-hidden="true"></span>
+        <span class="tag before" aria-hidden="true">Avant</span><span class="tag after" aria-hidden="true">Après</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparer l'ancien et le nouveau site (avant à gauche, après à droite)">
+        <div class="cap"><span>Web et numérique</span><h3>Refonte de site vitrine</h3><p>Notre propre site. Glissez pour comparer avant et après.</p></div>
+      </article>
       <article class="work"><div class="bg"></div><div class="cap"><span>Packaging</span><h3>Emballages capsule</h3><p>Déclinaison imprimée d'une identité de marque.</p></div></article>
     </div>
   </div>
@@ -757,6 +777,20 @@
     } finally { btn.disabled = false; }
   });
   form.addEventListener('input', e => e.target.closest('.bad')?.classList.remove('bad'));
+
+  // before/after slider; one gentle sweep the first time it scrolls into view
+  const cmp = $('compare'), rng = cmp.querySelector('input');
+  const setPos = v => cmp.style.setProperty('--pos', v + '%');
+  rng.addEventListener('input', () => setPos(rng.value));
+  if (!reduce) new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect();
+    const t0 = performance.now();
+    (function step(now){
+      const k = Math.min(1, (now - t0) / 1600), v = 50 - 22 * Math.sin(k * Math.PI);
+      if (rng.value === '50') setPos(v.toFixed(1));
+      if (k < 1) requestAnimationFrame(step); else if (rng.value === '50') setPos(50);
+    })(t0);
+  }, {threshold:.6}).observe(cmp);
 
   // signature: tangled lines on the left settle into clean lines on the right
   const svg = $('signal'), NS = 'http://www.w3.org/2000/svg', LINES = 5, PTS = 90;
