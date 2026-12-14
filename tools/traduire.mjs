@@ -190,7 +190,7 @@ const T = [
   ['Remplissez les champs prénom, nom, e-mail et entreprise.', 'Please fill in first name, last name, email and company.', 'Complete los campos nombre, apellido, correo y empresa.'],
   ['Envoi en cours…', 'Sending…', 'Enviando…'],
   ['Merci, votre demande est bien partie. Nous vous répondons sous 24 h.', 'Thank you, your request has been sent. We will reply within 24 hours.', 'Gracias, su solicitud se ha enviado. Le responderemos en 24 h.'],
-  ["L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à <a href=\"mailto:contact@stratedgeinno.net\">contact@stratedgeinno.net</a>.", 'Sending failed. Please try again, or write to us at <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>.', 'No se pudo enviar. Inténtelo de nuevo o escríbanos a <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>.'],
+  ["L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à <a href=\"mailto:stratedgeinno@gmail.com\">stratedgeinno@gmail.com</a>.", 'Sending failed. Please try again, or write to us at <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a>.', 'No se pudo enviar. Inténtelo de nuevo o escríbanos a <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a>.'],
 
   // pied de page
   ['Le site', 'Site', 'El sitio'],
@@ -200,8 +200,8 @@ const T = [
   ['Nous suivre', 'Follow us', 'Síganos'],
   ['LinkedIn de Nahil', 'Nahil on LinkedIn', 'LinkedIn de Nahil'],
   ['© 2026 StratEdge Inno. Tous droits réservés.', '© 2026 StratEdge Inno. All rights reserved.', '© 2026 StratEdge Inno. Todos los derechos reservados.'],
-  ['Site édité par Nahil Bekhaled (micro-entrepreneur), sous la marque commerciale « StratEdge ». Contact : contact@stratedgeinno.net.', 'Website published by Nahil Bekhaled (French sole trader, micro-entrepreneur), under the trade name “StratEdge”. Contact: contact@stratedgeinno.net.', 'Sitio editado por Nahil Bekhaled (trabajador autónomo, micro-entrepreneur en Francia), bajo la marca comercial «StratEdge». Contacto: contact@stratedgeinno.net.'],
-  ["Formulaire de contact : les informations envoyées transitent par le service FormSubmit jusqu'à notre messagerie et servent uniquement à répondre à votre demande. Pour les faire supprimer : contact@stratedgeinno.net.", 'Contact form: the information you send passes through the FormSubmit service to our inbox and is used only to reply to your request. To have it deleted: contact@stratedgeinno.net.', 'Formulario de contacto: la información enviada pasa por el servicio FormSubmit hasta nuestro buzón y se utiliza únicamente para responder a su solicitud. Para solicitar su eliminación: contact@stratedgeinno.net.'],
+  ['Site édité par Nahil Bekhaled (micro-entrepreneur), sous la marque commerciale « StratEdge ». Contact : stratedgeinno@gmail.com.', 'Website published by Nahil Bekhaled (French sole trader, micro-entrepreneur), under the trade name “StratEdge”. Contact: stratedgeinno@gmail.com.', 'Sitio editado por Nahil Bekhaled (trabajador autónomo, micro-entrepreneur en Francia), bajo la marca comercial «StratEdge». Contacto: stratedgeinno@gmail.com.'],
+  ["Formulaire de contact : les informations envoyées transitent par le service FormSubmit jusqu'à notre messagerie et servent uniquement à répondre à votre demande. Pour les faire supprimer : stratedgeinno@gmail.com.", 'Contact form: the information you send passes through the FormSubmit service to our inbox and is used only to reply to your request. To have it deleted: stratedgeinno@gmail.com.', 'Formulario de contacto: la información enviada pasa por el servicio FormSubmit hasta nuestro buzón y se utiliza únicamente para responder a su solicitud. Para solicitar su eliminación: stratedgeinno@gmail.com.'],
   ['Prix nets : TVA non applicable, art. 293 B du CGI.', 'Net prices: VAT not applicable, Article 293 B of the French Tax Code (CGI).', 'Precios netos: IVA no aplicable, art. 293 B del Código General de Impuestos francés (CGI).'],
   ['Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (pages.github.com).', 'Hosting: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (pages.github.com).', 'Alojamiento: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos (pages.github.com).'],
 ];
@@ -209,7 +209,7 @@ const T = [
 // textes identiques dans toutes les langues (noms propres, marques, termes de métier)
 const KEEP = new Set(['StratEdge', 'Inno.', 'FAQ', 'Complex ideas', 'Clear communication', 'Copywriting', 'Community management',
   'Community management Premium', 'Packaging', 'Instagram', 'Nahil Bekhaled', 'Wares, Look Book', 'FR', 'EN', 'ES',
-  'From Complex Ideas to Clear Communication.', '+33 6 98 48 74 81', 'contact@stratedgeinno.net']);
+  'From Complex Ideas to Clear Communication.', '+33 6 98 48 74 81', 'stratedgeinno@gmail.com']);
 
 const PRICE = /^(\d{1,3}(?:[   ]\d{3})*) €$/;
 const price = (s, l) => { const m = norm(s).match(PRICE); if (!m) return null; const n = m[1].replace(/\D/g, ''); return l === 1 ? '€' + Number(n).toLocaleString('en-US') : n + ' €'; };

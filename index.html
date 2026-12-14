@@ -36,7 +36,7 @@
   "description": "Stratégie de communication, identité de marque et contenus pour les entreprises deep tech et scientifiques.",
   "url": "https://nahilnars-ai.github.io/StratEdge.github.io/",
   "logo": "https://nahilnars-ai.github.io/StratEdge.github.io/assets/logo.png",
-  "email": "contact@stratedgeinno.net",
+  "email": "stratedgeinno@gmail.com",
   "telephone": "+33698487481",
   "areaServed": "FR",
   "priceRange": "210 € – 2 150 €",
@@ -331,7 +331,10 @@
     .wrap{padding-inline:20px}
     .track{margin-inline:-20px;padding-inline:20px}
     .nav-toggle{display:block}
-    .lang{margin-left:auto}
+    .lang{margin-left:auto;gap:0}
+    .lang a{padding:7px 6px}
+    .logo{white-space:nowrap;gap:8px;font-size:18px}
+    nav{gap:10px}
     header.menu nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
     .nav-links{position:fixed;inset:0;height:100dvh;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:32px;background:rgba(245,246,248,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
     .nav-links.open{opacity:1;visibility:visible}
@@ -603,10 +606,10 @@
           <li>Réponse sous 24 h</li>
           <li>Un seul interlocuteur du début à la fin</li>
         </ul>
-        <p class="alt-contact">Vous préférez écrire ? <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a></p>
+        <p class="alt-contact">Vous préférez écrire ? <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a></p>
       </div>
 
-      <form class="contact-form" id="contactForm" action="https://formsubmit.co/nahilnars@gmail.com" method="POST" novalidate>
+      <form class="contact-form" id="contactForm" action="https://formsubmit.co/stratedgeinno@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Nouvelle demande de contact (site StratEdge Inno)">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -661,7 +664,7 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>
+          <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a>
           <a href="tel:+33698487481">+33 6 98 48 74 81</a>
           <a href="#contact">Réserver un échange</a>
         </div>
@@ -674,8 +677,8 @@
     </div>
     <div class="legal">
       <span>© 2026 StratEdge Inno. Tous droits réservés.</span>
-      <span>Site édité par Nahil Bekhaled (micro-entrepreneur), sous la marque commerciale « StratEdge ». Contact : contact@stratedgeinno.net.</span>
-      <span>Formulaire de contact : les informations envoyées transitent par le service FormSubmit jusqu'à notre messagerie et servent uniquement à répondre à votre demande. Pour les faire supprimer : contact@stratedgeinno.net.</span>
+      <span>Site édité par Nahil Bekhaled (micro-entrepreneur), sous la marque commerciale « StratEdge ». Contact : stratedgeinno@gmail.com.</span>
+      <span>Formulaire de contact : les informations envoyées transitent par le service FormSubmit jusqu'à notre messagerie et servent uniquement à répondre à votre demande. Pour les faire supprimer : stratedgeinno@gmail.com.</span>
       <span>Prix nets : TVA non applicable, art. 293 B du CGI.</span>
       <span>Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (pages.github.com).</span>
     </div>
@@ -770,7 +773,7 @@
       status.textContent = 'Merci, votre demande est bien partie. Nous vous répondons sous 24 h.';
     } catch (err) {
       status.className = 'form-status err';
-      status.innerHTML = 'L\'envoi n\'a pas abouti. Réessayez, ou écrivez-nous à <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>.';
+      status.innerHTML = 'L\'envoi n\'a pas abouti. Réessayez, ou écrivez-nous à <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a>.';
     } finally { btn.disabled = false; }
   });
   form.addEventListener('input', e => e.target.closest('.bad')?.classList.remove('bad'));

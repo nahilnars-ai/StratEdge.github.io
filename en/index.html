@@ -37,7 +37,7 @@
   "description": "Communication strategy, brand identity and content for deep tech and science companies.",
   "url": "https://nahilnars-ai.github.io/StratEdge.github.io/",
   "logo": "https://nahilnars-ai.github.io/StratEdge.github.io/assets/logo.png",
-  "email": "contact@stratedgeinno.net",
+  "email": "stratedgeinno@gmail.com",
   "telephone": "+33698487481",
   "areaServed": "FR",
   "priceRange": "210 € – 2 150 €",
@@ -332,7 +332,10 @@
     .wrap{padding-inline:20px}
     .track{margin-inline:-20px;padding-inline:20px}
     .nav-toggle{display:block}
-    .lang{margin-left:auto}
+    .lang{margin-left:auto;gap:0}
+    .lang a{padding:7px 6px}
+    .logo{white-space:nowrap;gap:8px;font-size:18px}
+    nav{gap:10px}
     header.menu nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
     .nav-links{position:fixed;inset:0;height:100dvh;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:32px;background:rgba(245,246,248,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
     .nav-links.open{opacity:1;visibility:visible}
@@ -604,10 +607,10 @@
           <li>Reply within 24 hours</li>
           <li>One point of contact from start to finish</li>
         </ul>
-        <p class="alt-contact">Prefer to write? <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a></p>
+        <p class="alt-contact">Prefer to write? <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a></p>
       </div>
 
-      <form class="contact-form" id="contactForm" action="https://formsubmit.co/nahilnars@gmail.com" method="POST" novalidate>
+      <form class="contact-form" id="contactForm" action="https://formsubmit.co/stratedgeinno@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Nouvelle demande de contact (site StratEdge Inno, EN)">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -662,7 +665,7 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>
+          <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a>
           <a href="tel:+33698487481">+33 6 98 48 74 81</a>
           <a href="#contact">Book a call</a>
         </div>
@@ -675,8 +678,8 @@
     </div>
     <div class="legal">
       <span>© 2026 StratEdge Inno. All rights reserved.</span>
-      <span>Website published by Nahil Bekhaled (French sole trader, micro-entrepreneur), under the trade name “StratEdge”. Contact: contact@stratedgeinno.net.</span>
-      <span>Contact form: the information you send passes through the FormSubmit service to our inbox and is used only to reply to your request. To have it deleted: contact@stratedgeinno.net.</span>
+      <span>Website published by Nahil Bekhaled (French sole trader, micro-entrepreneur), under the trade name “StratEdge”. Contact: stratedgeinno@gmail.com.</span>
+      <span>Contact form: the information you send passes through the FormSubmit service to our inbox and is used only to reply to your request. To have it deleted: stratedgeinno@gmail.com.</span>
       <span>Net prices: VAT not applicable, Article 293 B of the French Tax Code (CGI).</span>
       <span>Hosting: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (pages.github.com).</span>
     </div>
@@ -771,7 +774,7 @@
       status.textContent = 'Thank you, your request has been sent. We will reply within 24 hours.';
     } catch (err) {
       status.className = 'form-status err';
-      status.innerHTML = 'Sending failed. Please try again, or write to us at <a href="mailto:contact@stratedgeinno.net">contact@stratedgeinno.net</a>.';
+      status.innerHTML = 'Sending failed. Please try again, or write to us at <a href="mailto:stratedgeinno@gmail.com">stratedgeinno@gmail.com</a>.';
     } finally { btn.disabled = false; }
   });
   form.addEventListener('input', e => e.target.closest('.bad')?.classList.remove('bad'));
